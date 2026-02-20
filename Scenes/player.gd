@@ -1,7 +1,7 @@
 extends Node2D
 
 var growMode: bool = true
-var growShrinkSpeed = 0.05
+var baseSpeed = 0.05
 
 const originalSize = 32
 const minScale = 0.2
@@ -17,6 +17,9 @@ func _unhandled_input(event):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	var growShrinkSpeed = baseSpeed
+	if Input.is_action_pressed("Faster"):
+		growShrinkSpeed = baseSpeed * 2
 	if Input.is_action_pressed("Scale Left"):
 		if growMode:
 			scale.x += growShrinkSpeed
