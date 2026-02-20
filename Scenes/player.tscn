@@ -6,13 +6,39 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f60y1"]
 size = Vector2(32, 32)
 
-[node name="Player" type="Node2D" unique_id=267941843]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t5aa"]
+size = Vector2(31, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
+size = Vector2(31, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
+size = Vector2(0.5, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
+size = Vector2(0.5, 31)
+
+[node name="Player" type="CharacterBody2D" unique_id=1520960412]
 script = ExtResource("1_cvnsp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=83008969]
 texture = ExtResource("1_v0iea")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1677292698]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1717867008]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717867008]
 shape = SubResource("RectangleShape2D_f60y1")
+
+[node name="UpShapeCast2D" type="ShapeCast2D" parent="." unique_id=1542031714]
+shape = SubResource("RectangleShape2D_6t5aa")
+target_position = Vector2(0, -16)
+
+[node name="DownShapeCast2D" type="ShapeCast2D" parent="." unique_id=1207602764]
+shape = SubResource("RectangleShape2D_vgqql")
+target_position = Vector2(0, 16)
+
+[node name="LeftShapeCast2D" type="ShapeCast2D" parent="." unique_id=1866372119]
+shape = SubResource("RectangleShape2D_fkybt")
+target_position = Vector2(-16, 0)
+
+[node name="RightShapeCast2D" type="ShapeCast2D" parent="." unique_id=1486552918]
+shape = SubResource("RectangleShape2D_cvnsp")
+target_position = Vector2(16, 0)
