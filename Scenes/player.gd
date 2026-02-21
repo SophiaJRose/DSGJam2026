@@ -27,21 +27,49 @@ func _physics_process(delta):
 			scale.x += growShrinkSpeed
 			position.x -= (originalSize * growShrinkSpeed) / 2
 			scalingLeft = true
+		else:
+			var leftWall = $LeftShapeCast2D.get_collider(0)
+			var rightWall = $RightShapeCast2D.get_collider(0)
+			if leftWall.is_in_group("CrackedWall"):
+				leftWall.takeDamage()
+			if rightWall.is_in_group("CrackedWall"):
+				rightWall.takeDamage()
 	if Input.is_action_pressed("Scale Right") and not scalingLeft:
 		if not squished_hori:
 			scale.x += growShrinkSpeed
 			position.x += (originalSize * growShrinkSpeed) / 2
 			scalingRight = true
+		else:
+			var leftWall = $LeftShapeCast2D.get_collider(0)
+			var rightWall = $RightShapeCast2D.get_collider(0)
+			if leftWall.is_in_group("CrackedWall"):
+				leftWall.takeDamage()
+			if rightWall.is_in_group("CrackedWall"):
+				rightWall.takeDamage()
 	if Input.is_action_pressed("Scale Up") and not scalingDown:
 		if not squished_vert:
 			scale.y += growShrinkSpeed
 			position.y -= (originalSize * growShrinkSpeed) / 2
 			scalingUp = true
+		else:
+			var upWall = $UpShapeCast2D.get_collider(0)
+			var downWall = $DownShapeCast2D.get_collider(0)
+			if upWall.is_in_group("CrackedWall"):
+				upWall.takeDamage()
+			if downWall.is_in_group("CrackedWall"):
+				downWall.takeDamage()
 	if Input.is_action_pressed("Scale Down") and not scalingUp:
 		if not squished_vert:
 			scale.y += growShrinkSpeed
 			position.y += (originalSize * growShrinkSpeed) / 2
 			scalingDown = true
+		else:
+			var upWall = $UpShapeCast2D.get_collider(0)
+			var downWall = $DownShapeCast2D.get_collider(0)
+			if upWall.is_in_group("CrackedWall"):
+				upWall.takeDamage()
+			if downWall.is_in_group("CrackedWall"):
+				downWall.takeDamage()
 	## Snap back on releasing button
 	if Input.is_action_just_released("Scale Left") and scalingLeft:
 		var rightEdge = position.x + (originalSize * scale.x / 2)

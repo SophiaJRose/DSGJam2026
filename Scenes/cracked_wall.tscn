@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://yjes74yoxh4e"]
+
+[ext_resource type="Texture2D" uid="uid://cbb6qx6r56wg6" path="res://Assets/CrackedWall1.png" id="1_uaae6"]
+[ext_resource type="Script" uid="uid://dcl4hslecxflo" path="res://Scenes/cracked_wall.gd" id="1_xginl"]
+[ext_resource type="Texture2D" uid="uid://cn5upc5tkhn6c" path="res://Assets/CrackedWall2.png" id="2_xginl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uaae6"]
+size = Vector2(96, 32)
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_3wwdd"]
+frames = 2
+pause = true
+one_shot = true
+frame_0/texture = ExtResource("1_uaae6")
+frame_1/texture = ExtResource("2_xginl")
+frame_1/duration = 1.0
+
+[node name="CrackedWall" type="StaticBody2D" unique_id=1235185679 groups=["CrackedWall"]]
+script = ExtResource("1_xginl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2095737229]
+shape = SubResource("RectangleShape2D_uaae6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1590168995]
+texture = SubResource("AnimatedTexture_3wwdd")

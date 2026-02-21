@@ -1,5 +1,4 @@
 extends Node2D
 
 func _on_flag_level_exit():
-	print("Level beat")
-	# Replace with actual level change code later
+	get_tree().change_scene_to_file("res://Scenes/level_2.tscn")
