@@ -1,10 +1,10 @@
 extends CharacterBody2D
 
 var growMode: bool = true
-var baseSpeed = 0.1
+var baseSpeed = 0.05
 
 const originalSize = 32
-const minScale = 0.2
+const minScale = 0.5
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
