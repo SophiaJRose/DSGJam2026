@@ -40,10 +40,10 @@ tile_map_data = PackedByteArray("AAD//xcAAAADAAIAAAD//xYAAAACAAEAAAD//xUAAAACAAE
 tile_set = ExtResource("2_v36qu")
 
 [node name="Flag" parent="." unique_id=1276273826 instance=ExtResource("3_cggpd")]
-position = Vector2(108, 108)
+position = Vector2(112, 112)
 
 [node name="Player" parent="." unique_id=267941843 instance=ExtResource("4_055b2")]
-position = Vector2(1184, 640)
+position = Vector2(1168, 656)
 
 [node name="CrackedWall" parent="." unique_id=405535794 instance=ExtResource("5_v36qu")]
 position = Vector2(848, 368)

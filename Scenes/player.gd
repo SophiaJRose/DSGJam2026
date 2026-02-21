@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var baseSpeed = 0.05
+var growShrinkSpeed = 0.1
 var scalingLeft = false
 var scalingRight = false
 var scalingUp = false
@@ -17,12 +17,9 @@ func _ready():
 func _physics_process(delta):
 	var squished_vert = $UpShapeCast2D.is_colliding() and $DownShapeCast2D.is_colliding()
 	var squished_hori = $LeftShapeCast2D.is_colliding() and $RightShapeCast2D.is_colliding()
-	var growShrinkSpeed = baseSpeed
-	if Input.is_action_pressed("Faster"):
-		growShrinkSpeed = baseSpeed * 2
 	## Expand in direction when pressing button
 	## Don't allow expansion in two opposite directions at once
-	if Input.is_action_pressed("Scale Left") and not scalingRight:
+	if Input.is_action_pressed("Scale Left") and not scalingRight and not scalingUp and not scalingDown:
 		if not squished_hori:
 			scale.x += growShrinkSpeed
 			position.x -= (originalSize * growShrinkSpeed) / 2
@@ -34,7 +31,7 @@ func _physics_process(delta):
 				leftWall.takeDamage()
 			if rightWall.is_in_group("CrackedWall"):
 				rightWall.takeDamage()
-	if Input.is_action_pressed("Scale Right") and not scalingLeft:
+	if Input.is_action_pressed("Scale Right") and not scalingLeft and not scalingUp and not scalingDown:
 		if not squished_hori:
 			scale.x += growShrinkSpeed
 			position.x += (originalSize * growShrinkSpeed) / 2
@@ -46,7 +43,7 @@ func _physics_process(delta):
 				leftWall.takeDamage()
 			if rightWall.is_in_group("CrackedWall"):
 				rightWall.takeDamage()
-	if Input.is_action_pressed("Scale Up") and not scalingDown:
+	if Input.is_action_pressed("Scale Up") and not scalingDown and not scalingLeft and not scalingRight:
 		if not squished_vert:
 			scale.y += growShrinkSpeed
 			position.y -= (originalSize * growShrinkSpeed) / 2
@@ -58,7 +55,7 @@ func _physics_process(delta):
 				upWall.takeDamage()
 			if downWall.is_in_group("CrackedWall"):
 				downWall.takeDamage()
-	if Input.is_action_pressed("Scale Down") and not scalingUp:
+	if Input.is_action_pressed("Scale Down") and not scalingUp and not scalingLeft and not scalingRight:
 		if not squished_vert:
 			scale.y += growShrinkSpeed
 			position.y += (originalSize * growShrinkSpeed) / 2
