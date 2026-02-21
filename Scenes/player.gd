@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-var growMode: bool = true
 var baseSpeed = 0.05
 
 const originalSize = 32
@@ -10,10 +9,6 @@ const minScale = 0.5
 func _ready():
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 
-func _unhandled_input(event):
-	if event.is_action_pressed("Switch"):
-		growMode = !growMode
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
 	var squished_vert = $UpShapeCast2D.is_colliding() and $DownShapeCast2D.is_colliding()
@@ -21,32 +16,38 @@ func _physics_process(delta):
 	var growShrinkSpeed = baseSpeed
 	if Input.is_action_pressed("Faster"):
 		growShrinkSpeed = baseSpeed * 2
+	## Expand in direction when pressing button
 	if Input.is_action_pressed("Scale Left"):
-		if growMode and not squished_hori:
+		if not squished_hori:
 			scale.x += growShrinkSpeed
 			position.x -= (originalSize * growShrinkSpeed) / 2
-		elif not growMode and scale.x > minScale:
-			scale.x -= growShrinkSpeed
-			position.x += (originalSize * growShrinkSpeed) / 2
 	if Input.is_action_pressed("Scale Right"):
-		if growMode and not squished_hori:
+		if not squished_hori:
 			scale.x += growShrinkSpeed
 			position.x += (originalSize * growShrinkSpeed) / 2
-		elif not growMode and scale.x > minScale:
-			scale.x -= growShrinkSpeed
-			position.x -= (originalSize * growShrinkSpeed) / 2
 	if Input.is_action_pressed("Scale Up"):
-		if growMode and not squished_vert:
+		if not squished_vert:
 			scale.y += growShrinkSpeed
 			position.y -= (originalSize * growShrinkSpeed) / 2
-		elif not growMode and scale.y > minScale:
-			scale.y -= growShrinkSpeed
-			position.y += (originalSize * growShrinkSpeed) / 2
 	if Input.is_action_pressed("Scale Down"):
-		if growMode and not squished_vert:
+		if not squished_vert:
 			scale.y += growShrinkSpeed
 			position.y += (originalSize * growShrinkSpeed) / 2
-		elif not growMode and scale.y > minScale:
-			scale.y -= growShrinkSpeed
-			position.y -= (originalSize * growShrinkSpeed) / 2
+	## Snap back on releasing button
+	if Input.is_action_just_released("Scale Left"):
+		var rightEdge = position.x + (originalSize * scale.x / 2)
+		scale.x = 1
+		position.x = rightEdge - (originalSize / 2)
+	if Input.is_action_just_released("Scale Right"):
+		var leftEdge = position.x - (originalSize * scale.x / 2)
+		scale.x = 1
+		position.x = leftEdge + (originalSize / 2)
+	if Input.is_action_just_released("Scale Up"):
+		var bottomEdge = position.y + (originalSize * scale.y / 2)
+		scale.y = 1
+		position.y = bottomEdge - (originalSize / 2)
+	if Input.is_action_just_released("Scale Down"):
+		var topEdge = position.y - (originalSize * scale.y / 2)
+		scale.y = 1
+		position.y = topEdge + (originalSize / 2)
 	move_and_slide()
