@@ -1,6 +1,10 @@
 extends CharacterBody2D
 
 var baseSpeed = 0.05
+var scalingLeft = false
+var scalingRight = false
+var scalingUp = false
+var scalingDown = false
 
 const originalSize = 32
 const minScale = 0.5
@@ -17,37 +21,46 @@ func _physics_process(delta):
 	if Input.is_action_pressed("Faster"):
 		growShrinkSpeed = baseSpeed * 2
 	## Expand in direction when pressing button
-	if Input.is_action_pressed("Scale Left"):
+	## Don't allow expansion in two opposite directions at once
+	if Input.is_action_pressed("Scale Left") and not scalingRight:
 		if not squished_hori:
 			scale.x += growShrinkSpeed
 			position.x -= (originalSize * growShrinkSpeed) / 2
-	if Input.is_action_pressed("Scale Right"):
+			scalingLeft = true
+	if Input.is_action_pressed("Scale Right") and not scalingLeft:
 		if not squished_hori:
 			scale.x += growShrinkSpeed
 			position.x += (originalSize * growShrinkSpeed) / 2
-	if Input.is_action_pressed("Scale Up"):
+			scalingRight = true
+	if Input.is_action_pressed("Scale Up") and not scalingDown:
 		if not squished_vert:
 			scale.y += growShrinkSpeed
 			position.y -= (originalSize * growShrinkSpeed) / 2
-	if Input.is_action_pressed("Scale Down"):
+			scalingUp = true
+	if Input.is_action_pressed("Scale Down") and not scalingUp:
 		if not squished_vert:
 			scale.y += growShrinkSpeed
 			position.y += (originalSize * growShrinkSpeed) / 2
+			scalingDown = true
 	## Snap back on releasing button
-	if Input.is_action_just_released("Scale Left"):
+	if Input.is_action_just_released("Scale Left") and scalingLeft:
 		var rightEdge = position.x + (originalSize * scale.x / 2)
 		scale.x = 1
 		position.x = rightEdge - (originalSize / 2)
-	if Input.is_action_just_released("Scale Right"):
+		scalingLeft = false
+	if Input.is_action_just_released("Scale Right") and scalingRight:
 		var leftEdge = position.x - (originalSize * scale.x / 2)
 		scale.x = 1
 		position.x = leftEdge + (originalSize / 2)
-	if Input.is_action_just_released("Scale Up"):
+		scalingRight = false
+	if Input.is_action_just_released("Scale Up") and scalingUp:
 		var bottomEdge = position.y + (originalSize * scale.y / 2)
 		scale.y = 1
 		position.y = bottomEdge - (originalSize / 2)
-	if Input.is_action_just_released("Scale Down"):
+		scalingUp = false
+	if Input.is_action_just_released("Scale Down") and scalingDown:
 		var topEdge = position.y - (originalSize * scale.y / 2)
 		scale.y = 1
 		position.y = topEdge + (originalSize / 2)
+		scalingDown = false
 	move_and_slide()
