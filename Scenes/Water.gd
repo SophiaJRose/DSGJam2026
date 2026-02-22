@@ -1,15 +1,10 @@
 extends TileMapLayer
 
 const water_terrain = 1
-var player
-var playerOrigPos
-var splash
+@onready var player = get_node("/root/Level3/Player")
+@onready var playerOrigPos = player.position
+@onready var splash = get_node("/root/Level3/Splash")
 var splashTimer = -1
-
-func _ready():
-	player = get_node("/root/Level3/Player")
-	playerOrigPos = player.position
-	splash = get_node("/root/Level3/Splash")
 	
 func _process(delta):
 	if splashTimer > 0:

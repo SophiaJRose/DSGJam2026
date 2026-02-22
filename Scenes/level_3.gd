@@ -1,9 +1,12 @@
 extends Node2D
 
-var endText
+@onready var endText = get_node("/root/Level3/EndText")
+@onready var tree = get_tree()
 
-func _ready():
-	endText = get_node("/root/Level3/EndText")
+func _unhandled_input(event):
+	if event.is_action_pressed("Quit"):
+		tree.root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+		tree.quit()
 
 func _on_flag_level_exit():
 	endText.visible = true
