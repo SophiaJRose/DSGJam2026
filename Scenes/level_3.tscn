@@ -7,6 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://cd1m6bmxlxhhn" path="res://Scenes/player.tscn" id="4_53xsp"]
 [ext_resource type="Texture2D" uid="uid://dx2hbi4olsncb" path="res://Assets/Splash.png" id="6_qf6rc"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_qf6rc"]
+font_size = 48
+font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
+outline_size = 4
+outline_color = Color(0.2520276, 0.25202766, 0.25202763, 1)
+
 [node name="Level3" type="Node2D" unique_id=1361860594]
 script = ExtResource("1_s8nj6")
 
@@ -24,6 +30,24 @@ position = Vector2(112, 112)
 [node name="Splash" type="Sprite2D" parent="." unique_id=1513270623]
 visible = false
 texture = ExtResource("6_qf6rc")
+
+[node name="EndText" type="Label" parent="." unique_id=734542099]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 420.0
+offset_top = 200.0
+offset_right = 860.0
+offset_bottom = 340.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You Win!
+Thanks for playing!"
+label_settings = SubResource("LabelSettings_qf6rc")
+horizontal_alignment = 1
 
 [connection signal="levelExit" from="Flag" to="." method="_on_flag_level_exit"]
 [connection signal="snappedToPlace" from="Player" to="TileMapLayer" method="_on_player_snapped_to_place"]

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var growShrinkSpeed = 0.1
+var growShrinkSpeed = 0.2
 var scalingLeft = false
 var scalingRight = false
 var scalingUp = false
